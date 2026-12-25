@@ -5,7 +5,7 @@ const clamp=(t,l=0,h=1)=>Math.max(l,Math.min(h,t)),lerp=(a,b,t)=>a+(b-a)*t,smoot
 const images=new Map(),failed=new Set();
 function asset(k){
  let im=images.get(k);
- if(!im){im=new Image();im.hd=!!window.hdRects?.[k];im.onerror=()=>{if(im.hd){im.hd=false;im.src='art/'+k+'.png';return}failed.add(k);console.error(k)};im.src=im.hd?'hd/'+k+'.webp':'art/'+k+'.png';images.set(k,im)}
+ if(!im){im=new Image();im.hd=!!window.hdRects?.[k];im.onerror=()=>{failed.add(k);console.error(k)};im.src=(im.hd?'hd/':'art/')+k+(im.hd?'.webp?v=lite1':'.webp');images.set(k,im)}
  im.used=now;return im;
 }
 function preload(arr){for(let k of arr)asset(k)}

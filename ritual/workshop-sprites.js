@@ -1,7 +1,7 @@
 // The new props use one transparent sheet, in source pixels. The alpha scanlines
 // are precomputed because the preview also runs directly from disk.
 window.workshopSprites=({rig,zone})=>{
- const atlas=new Image();atlas.src='ritual/workshop-atlas.png';
+ const atlas=new Image();atlas.src='ritual/workshop-atlas.webp';
  const hints=[
   'Хижина шамана   ·   Примерить ритуальные маски можно в превью «За порогом».',
   'Вход в башню   ·   Нажми на тёмный проём. Ещё один щелчок покажет другого гибрида.',
@@ -11,7 +11,7 @@ window.workshopSprites=({rig,zone})=>{
  function disc(x,y,r,fn){
   c.save();c.beginPath();c.arc(x,y,r,0,2*pi);c.clip();fn();c.restore()
  }
- const room=new Image();room.src='ritual/tower-interior.png';
+ const room=new Image();room.src='ritual/tower-interior.webp';
  // The shape follows the inside of the stone arch, including the pennant.
  const doorway=new Path2D('M130 476 L131 454 124 429 128 392 132 320 128 313 141 240 147 236 165 205 186 171 Q220 151 245 146 L264 165 282 146 Q323 155 342 171 L372 217 379 219 389 269 388 285 395 389 389 397 384 475 Z');
  const probe=document.createElement('canvas').getContext('2d');
@@ -22,7 +22,7 @@ window.workshopSprites=({rig,zone})=>{
   const rects=bounds[k].slice(0,8),l=Math.min(...rects.map(b=>b[0])),r=Math.max(...rects.map(b=>b[2]));
   const top=Math.min(...rects.map(b=>b[1])),bottom=Math.max(...rects.map(b=>b[3]));
   const z=Math.min(390/(r-l),304/(bottom-top)),i=Math.floor(t*7)%8;
-  const [x,y,w,h,W,H]=im.hd?hdRects[k]:[0,0,256,192,256,192],a=im.hd?4:1;
+  const [x,y,w,h,W,H]=im.hd?hdRects[k]:[0,0,256,192,256,192],a=im.hd?2:1;
   c.drawImage(im,i%4*w*a,(i>>2)*h*a,w*a,h*a,1312+(x-W/2-(l+r)/2)*z,351+(y-H/2-70-(top+bottom)/2)*z,w*z,h*z)
  }
  function ball(s,p,dt){

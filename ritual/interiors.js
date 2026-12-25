@@ -1,6 +1,6 @@
 // Interior study. All coordinates in a room use the same 600-unit tabletop.
 window.doorTour=(()=>{
- const sheet=name=>{const im=new Image();im.src='ritual/door-'+name+'.png';return im};
+ const sheet=name=>{const im=new Image();im.fetchPriority='low';im.src='ritual/door-'+name+'.webp';return im};
  const rooms=sheet('rooms'),props=sheet('props'),creatures=sheet('critters'),growthSheet=sheet('growth'),second=sheet('second'),hide=sheet('hide');
  const probe=document.createElement('canvas').getContext('2d');
  const focus=document.querySelector('#focusDoor'),tip=document.querySelector('output');

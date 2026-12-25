@@ -161,7 +161,7 @@ function idleHeight(u){return Math.max(...bounds['Idle'+key(u)].map(rect=>-rect[
 function sprite(u,x,y,z=1,flip=false,sheet='Idle',row=0,frame=Math.floor(now*1000/idleMs[u.f])%8,flash=false,interactive=false){
  let k=sheet+key(u),im=asset(k);if(!im.naturalWidth&&sheet!=='Idle')return sprite(u,x,y,z,flip);
  if(!im.naturalWidth)return;
- const density=im.hd?4:1,w=im.naturalWidth/4/density;
+ const density=im.hd?2:1,w=im.naturalWidth/4/density;
  const [ox,oy,tw,th,cw,ch]=im.hd?window.hdRects[k]:[0,0,w,.75*w,w,.75*w];
  z*=u.golden?1.055:1;
  at(x,y,()=>{

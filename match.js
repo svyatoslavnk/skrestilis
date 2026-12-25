@@ -23,7 +23,7 @@ function prepare(){
  Rivals.plan(bot,round,me,styles[boss],level);pack(bot);
  if(![shown,me][gift]?.line[me.target]||gift===2)me.target=gift===2?-1:0;
  for(const u of [...me.line,...shown.line].filter(Boolean))cacheUnit(u);
- warmDay(me.era);warmDay(bot.era)
+ warmDay(me.era);warmDay(bot.era);preload(['EraHands','DefenderParticles','Ancestors','StormMark','Storm'])
 }
 function discover(u){
  if(!u||u.f===u.r||found.has(key(u)))return;
@@ -68,7 +68,7 @@ function scored(){
  phase='ending';timeAfter=0;debt=0;paused=false;
  const w=G.settle(b);final=!me.hp||!bot.hp||round>=12;
  winner=final?(bot.hp===me.hp?-1:+(me.hp<bot.hp)):w;
- ending=planEnding(w);history.push({round,w,hp:[me.hp,bot.hp],era:[me.era,bot.era],damage:b.damage,rows:b.contributions});
+ if(final)asset('Field'+(w===1?3:w===0?0:1));ending=planEnding(w);history.push({round,w,hp:[me.hp,bot.hp],era:[me.era,bot.era],damage:b.damage,rows:b.contributions});
 }
 function tick(dt){
  if(modal||paused)return;

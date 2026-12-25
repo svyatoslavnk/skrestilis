@@ -212,7 +212,13 @@ function loop(ms){
  if(now-gc>6){gc=now;for(let [k,v] of images)if(now-v.used>(v.hd?8:24)&&v.naturalWidth>=512)images.delete(k)}
  requestAnimationFrame(loop)
 }
-resize();fresh(true);warmDay(0);
-preload(['Cutouts','Ivory','BoardSkin','Almanac0','Almanac1','Almanac2','MatchBook','CutPortraits','Field0','Field1','Field3','EraHands','CoverHome','CoverAway','DefenderParticles','Ancestors','StormMark','Storm',...Array.from({length:9},(_,i)=>'PawTap'+i)]);
-requestAnimationFrame(loop)
+resize();fresh(true);
+preload(['Almanac0','PawTap0','Almanac1','Almanac2','MatchBook','Cutouts','Ivory','CutPortraits',...Array.from({length:8},(_,i)=>'PawTap'+(i+1))]);
+warmDay(0);
+const firstPage=asset('Almanac0');
+function launch(){
+ document.getElementById('boot')?.remove();
+ requestAnimationFrame(loop)
+}
+firstPage.decode().then(launch,launch)
 

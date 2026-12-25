@@ -2,7 +2,7 @@
 // Rig coordinates refer to the unscaled PNG. Only sampled pixels are painted.
 window.eraProps=(()=>{
  const sheet=new Image();
- sheet.src='ritual/era-props.png';
+ sheet.src='ritual/era-props.webp';
  const hints=[
   'Ловец снов   ·   Проведи курсором под левым крылом тотема или качни подвеску щелчком.',
   'Шляпа фокусника   ·   Нажми на шляпу. Проведи курсором мимо кролика.',
